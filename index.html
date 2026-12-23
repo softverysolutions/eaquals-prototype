@@ -594,7 +594,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("#hi
  if(e.key==="Tab"&&$("#modal").innerHTML){const f=[...$("#modal").querySelectorAll("button,input,select,textarea,a")].filter(x=>!x.disabled),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 /* scope answers are remembered in this browser */
 const keep=()=>{try{localStorage.setItem("eq4scope",JSON.stringify([S.prio,S.ans]))}catch(e){}};
-const boot=d=>{try{const k=JSON.parse(localStorage.getItem("eq4scope")||"null");if(k){S.prio=k[0]||{};S.ans=k[1]||{}}}catch(e){}if(d&&d.S&&d.S.v===6){S=d.S;role=d.role||role;uid=d.uid||uid;TOUR=d.TOUR??-1;EXT=!!d.EXT}drawTour();render()};
+const boot=d=>{try{const k=JSON.parse(localStorage.getItem("eq4scope")||"null");if(k){S.prio=k[0]||{};S.ans=k[1]||{}}}catch(e){}if(d&&d.S&&d.S.v===6){S=d.S;role=d.role||role;uid=d.uid||uid;TOUR=d.TOUR??-1;EXT=!!d.EXT}if(!(d&&d.S)){const k=NEED[location.hash.slice(1).split("-")[0]];if(k&&!can(k))role=who4(k)}drawTour();render()};
 boot();
 }
 </script>
